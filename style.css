@@ -304,6 +304,10 @@ section { padding: 6rem 5%; }
         opacity: 0;
         visibility: hidden; /* Garante que ele não seja clicável invisível */
         box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        /* --- NOVO: SOLUÇÃO PARA ROLAGEM NO IPHONE --- */
+        max-height: calc(100vh - 75px); /* Limita o tamanho do menu à altura da tela menos o header */
+        overflow-y: auto; /* Ativa a rolagem se o conteúdo for maior que a tela */
+        -webkit-overflow-scrolling: touch; /* Deixa a rolagem suave no iPhone/iOS */
     }
     
     /* Quando clica no hambúrguer, o menu desce suavemente */
