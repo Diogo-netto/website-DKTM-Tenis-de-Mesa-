@@ -285,16 +285,54 @@ section { padding: 6rem 5%; }
 @media (max-width: 990px) {
     /* Lógica do Menu Hambúrguer */
     .menu-toggle { display: flex; margin-left: 1rem; }
+    
+    /* Prepara o menu fora da tela para poder deslizar */
     nav ul { 
-        display: none; 
+        display: flex !important; 
+        flex-direction: column; 
+        position: absolute;
+        top: -500px; /* Esconde o menu acima da tela */
+        left: 0; 
+        width: 100%; 
+        background: rgba(9, 9, 11, 0.98);
+        padding: 0; 
+        border-bottom: 2px solid var(--roxo-claro);
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); 
+        text-align: center; 
+        z-index: -1; 
+        transition: all 0.4s ease-in-out; /* Faz a animação de deslizar */
+        opacity: 0;
+        visibility: hidden; /* Garante que ele não seja clicável invisível */
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
     }
+    
+    /* Quando clica no hambúrguer, o menu desce suavemente */
     nav ul.ativo {
-        display: flex; flex-direction: column; position: absolute;
-        top: 75px; left: 0; width: 100%; background: rgba(9, 9, 11, 0.98);
-        padding: 2rem 0; border-bottom: 1px solid var(--roxo-dktm);
-        backdrop-filter: blur(15px); text-align: center; z-index: 999;
+        top: 75px; /* Encosta certinho debaixo do cabeçalho preto */
+        opacity: 1;
+        visibility: visible;
+        z-index: 990;
     }
-    nav ul.ativo li a { font-size: 1.2rem; display: block; padding: 10px 0; }
+    
+    nav ul li { width: 100%; }
+    
+    nav ul li a { 
+        font-size: 1.15rem; 
+        display: block; 
+        padding: 16px 0; 
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Cria a linha divisória elegante */
+        color: var(--texto-branco);
+        transition: all 0.3s ease;
+    }
+    
+    nav ul li:last-child a { border-bottom: none; } /* Remove a linha da última palavra */
+    
+    /* Efeito de clique no celular */
+    nav ul li a:hover, nav ul li a:active {
+        background: rgba(168, 85, 247, 0.1);
+        color: var(--roxo-claro);
+        letter-spacing: 1px;
+    }
     
     .painel-acessibilidade { margin-left: auto; }
 }
@@ -306,6 +344,9 @@ section { padding: 6rem 5%; }
     .text-modal-box { width: 95%; padding: 1.5rem !important; }
     .text-modal-box h2 { font-size: 1.5rem; }
     .text-modal-box p { font-size: 1rem !important; }
-    .painel-acessibilidade .btn-ranking-header { display: none; } /* Ocultar botão texto no celular para caber o menu */
+    .painel-acessibilidade .btn-ranking-header { display: none; } 
     .btn-whatsapp { width: 100%; font-size: 1rem; padding: 1rem; }
+    
+    /* ADICIONE ESTA LINHA AQUI PARA DESCOLAR DO HEADER */
+    .hero-content { padding-top: 90px; } 
 }
